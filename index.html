@@ -367,5 +367,43 @@
 
 </div>
 
+<script>
+(function () {
+    var navLinks = document.querySelectorAll('ul.roadmap-list a[href]');
+
+    navLinks.forEach(function (link) {
+        var href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+
+        var req = new XMLHttpRequest();
+        req.open('HEAD', href, true);
+        req.onload = function () {
+            if (req.status >= 400) {
+                markUnavailable(link, href);
+            }
+        };
+        req.onerror = function () {
+            markUnavailable(link, href);
+        };
+        req.send();
+    });
+
+    function markUnavailable(link, href) {
+        link.style.opacity = '0.45';
+        link.style.pointerEvents = 'none';
+        link.style.cursor = 'default';
+
+        var tag = document.createElement('span');
+        tag.textContent = ' (in arrivo)';
+        tag.style.fontSize = '0.8rem';
+        tag.style.color = '#f85149';
+        tag.style.fontWeight = '400';
+        link.appendChild(tag);
+
+        link.addEventListener('click', function (e) { e.preventDefault(); });
+    }
+})();
+</script>
+
 </body>
 </html>
