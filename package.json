@@ -1,0 +1,17 @@
+{
+  "name": "nosec-website",
+  "version": "1.0.0",
+  "description": "Framework NOSEC - Rappresentazioni Quadratiche Ricorsive (RPR) for RSA integer decomposition",
+  "main": "src/factorizer.js",
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "echo 'No linter configured'"
+  },
+  "keywords": ["rpr", "factorization", "mathematics", "rsa"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
